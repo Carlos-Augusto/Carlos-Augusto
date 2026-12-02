@@ -35,9 +35,11 @@ A structured record of engineering projects, architectural initiatives, and syst
 - [5. Applied AI & Deep Learning](#5-applied-ai--deep-learning)
   - [Session Behavioral Anomaly Detection System](#session-behavioral-anomaly-detection-system)
   - [Interpretable Portfolio Management Workflow (`portafolio-workflow`)](#interpretable-portfolio-management-workflow-portafolio-workflow)
+  - [User Story to Development Plan Agent Workflow (`user-story-to-dev-plan`)](#user-story-to-development-plan-agent-workflow-user-story-to-dev-plan)
 - [6. Developer Tooling, CI/CD & Deployment Management](#6-developer-tooling-cicd--deployment-management)
   - [Cherry Change · Deployment Lifecycle & Release Management Platform](#cherry-change--deployment-lifecycle--release-management-platform)
   - [Ubirch Scala Client SDK (`ubirch-client-scala`)](#ubirch-scala-client-sdk-ubirch-client-scala)
+  - [Ubirch Protocol Verifier for JavaScript (`ubirch-protocol-js`)](#ubirch-protocol-verifier-for-javascript-ubirch-protocol-js)
   - [Ubirch Kafka Service Template (`ubirch-kafka-service-template`)](#ubirch-kafka-service-template-ubirch-kafka-service-template)
   - [ZooKeeper Service Discovery & Leader Election Framework (`zookeeper-service-discovery`)](#zookeeper-service-discovery--leader-election-framework-zookeeper-service-discovery)
   - [Distributed Attestation Load Testing & Simulation Suite (`load-tests-sim`)](#distributed-attestation-load-testing--simulation-suite-load-tests-sim)
@@ -47,11 +49,11 @@ A structured record of engineering projects, architectural initiatives, and syst
 ### Recovery Cat · EU MDR Certified Class I Medical Device Platform
 - **Role & Organization**: Head of Development · Recovery Cat GmbH (Berlin, Germany), later acquired by Resilience Care
 - **Domain & Ecosystem**: Digital Mental Health, Measurement-Based Care (MBC), Remote Patient Monitoring (RPM), Charité – Universitätsmedizin Berlin spin-off, Berlin Institute of Health (BIH) Digital Health Accelerator, Techniker Krankenkasse (TK) statutory reimbursement contract.
-- **Technologies**: EU MDR 2017/745 (Class I SaMD), Scala, WebRTC, Keycloak (OIDC/OAuth2), Progressive Web Apps (PWA), Docker, GitLab CI/CD, Threagile (Threat Modeling), Trivy (Vulnerability Scanning), Cross-Browser E2E Testing, Scrum.
+- **Technologies**: EU MDR 2017/745 (Class I SaMD), Scala, TypeScript, Angular, React, Node.js, WebRTC, Keycloak (OIDC/OAuth2), Progressive Web Apps (PWA), Docker, GitLab CI/CD, Threagile (Threat Modeling), Trivy (Vulnerability Scanning), Cross-Browser E2E Testing, Scrum.
 - **Key Deliverables & Practical Impact**:
   - **SaMD Architecture & Regulatory Threat Modeling**: Owned the end-to-end software architecture and regulatory security posture for an EU MDR 2017/745 certified Class I Medical Device, protecting psychiatric patient data across inpatient and outpatient care pathways deployed in ~20 German hospital networks and psychiatric clinics.
   - **WebRTC Signaling Rebuild**: Rebuilt the real-time WebRTC signaling service from the ground up, replacing the original JavaScript implementation with a modern, secure Scala backend. Patient information now transferred reliably between the clinician and patient apps, and support tickets about transfer problems stopped completely.
-  - **Patient Data Migration to Backend**: Moved patient data from PWA browser storage to the backend through an automated, encrypted migration. This resolved the data-loss issues and let patients use the app on other devices, for example after changing phones.
+  - **Patient Data Migration to Backend**: Moved patient data from PWA browser storage to the backend through an automated, encrypted migration without data loss. This resolved the data-loss issues and let patients use the app on other devices, for example after changing phones.
   - **IAM Integration (Keycloak)**: Evaluated Keycloak against SaaS identity providers and chose it for data sovereignty and GDPR compliance with health data. Designed and deployed a multi-tenant, custom-branded Keycloak Identity & Access Management (OIDC/OAuth2) infrastructure, migrating unauthenticated PWA endpoints to role-based access control (RBAC) with per-role session policies.
   - **Security Scanning & Checks in CI/CD**: Set up the GitLab CI/CD pipelines to run Trivy container scans, unit and end-to-end tests, and architecture checks on every build.
   - **Cross-Browser E2E Testing in CI**: Added end-to-end test runs across multiple browsers to the GitLab CI pipeline, so every change to the patient and clinician PWAs was checked in each supported browser before release.
@@ -59,7 +61,9 @@ A structured record of engineering projects, architectural initiatives, and syst
   - **Release Frequency**: Increased production deployments from 3 to 10 or more per year.
   - **Code Reviews & Definition of Done**: Made code reviews mandatory for every change and introduced a Definition of Done for the team.
   - **Kubernetes Provider Migration**: Moved the Kubernetes workloads to a new provider without data loss.
-  - **Team Mentoring**: Mentored the developers on the team.
+  - **TypeScript Frontend & Node.js Work**: Added features and modules to the existing patient and clinician PWAs with TypeScript and Angular, and worked on Node.js services alongside the Scala and Java backends.
+  - **AI Coding Agents in Daily Work**: Tested different coding agents (Junie, Claude, GitHub Copilot) with the tech team during normal development work. Moved from using the agents directly to custom agent rules and harnesses, which reduced the amount of unneeded, verbose code they generated.
+  - **Team Leadership & Mentoring**: Held 1:1s with the developers, kept the team aligned on priorities, and mentored them, while staying hands-on in the code.
 
 ### Recovery Cat Architecture & Automated Threat Modeling (`rcc-architecture`)
 - **Role & Organization**: Head of Development · Recovery Cat GmbH (Berlin, Germany)
@@ -75,12 +79,13 @@ A structured record of engineering projects, architectural initiatives, and syst
 ### Recovery Cat Keycloak Extensions & Custom IAM Plugins (`keycloak-plugins`)
 - **Role & Organization**: Head of Development · Recovery Cat GmbH (Berlin, Germany)
 - **Domain & Ecosystem**: Medical IAM & Multi-Realm Sync, Custom Keycloak SPI Extensions, Multi-Realm Healthcare Architecture, German Statutory Health Insurance Integration (§ 290 SGB V).
-- **Technologies**: Java 17, Keycloak 26.5 (Quarkus runtime), Keycloak Server SPIs (Authenticator, Event Listener, Validator, custom Provider SPI), Jakarta RESTful Web Services 3.1, JBoss Logging, Lombok, Maven (Shade, Enforcer, Spotless, PMD), JUnit 5, Mockito, Docker, GitLab CI/CD.
+- **Technologies**: Java 17, Keycloak 26.5 (Quarkus runtime), Keycloak Server SPIs (Authenticator, Event Listener, Validator, custom Provider SPI), React, TypeScript, Jakarta RESTful Web Services 3.1, JBoss Logging, Lombok, Maven (Shade, Enforcer, Spotless, PMD), JUnit 5, Mockito, Docker, GitLab CI/CD.
 - **Key Deliverables & Practical Impact**:
   - **Client-Driven Role & Group Assignment Authenticator**: Built custom Keycloak authentication flow interceptors that map and validate user groups and role privileges based on the calling OIDC client (clinician app or patient app).
   - **German Health Insurance Number (KVN) Checksum Validator**: Implemented strict server-side validation of German statutory health insurance numbers (§ 290 SGB V 10-digit checksum algorithm), preventing invalid medical reimbursement registrations.
   - **Clinic & Profile Sync Between Realms**: Built custom Event Listeners and cross-realm validators that synchronize healthcare clinic organizations and update user profile metadata, attributes, and i18n localizations dynamically between administrative and clinical realms.
   - **Insurance Catalog Provider SPI & Cache**: Designed and built a custom Keycloak Provider SPI that fetches, caches (with time-to-live eviction), and synchronizes statutory and private health insurance catalogs, with automated User Profile attribute schema enrichment.
+  - **Keycloak Account UI**: Built the Keycloak Account UI, where users manage their own account, with React and TypeScript on top of Keycloak's built-in components.
   - **Age Eligibility Validation**: Created configurable minimum/maximum age validators embedded into Keycloak User Profile registration flows for clinical trial and psychiatric SaMD eligibility compliance.
 
 ### Recovery Cat User Data Storage API (`rcc-user-data-storage-api`)
@@ -99,7 +104,7 @@ A structured record of engineering projects, architectural initiatives, and syst
 - **Domain & Ecosystem**: National Public Health Infrastructure, EU Digital COVID Certificate (EU DCC), German Federal Ministry of Health (BMG) consortium partnership with IBM and Bechtle/GovOS.
 - **Technologies**: Scala, Akka (Actors, HTTP, Streams), Apache Kafka, Apache Cassandra, PostgreSQL, Cryptographic Signing (ECDSA/Ed25519), High-Throughput REST APIs.
 - **Key Deliverables & Practical Impact**:
-  - **National Vaccination Certificate Backend**: Delivered core backend streaming and signing components for the official German Vaccination Proof (*Digitales Impfzertifikat*), integrating thousands of pharmacies (DAV), vaccination centers, and medical practices into the EU DCC trust gateway. More than 250 million certificates were issued.
+  - **National Vaccination Certificate Backend**: Delivered core backend streaming, verification and signing components for the official German Vaccination Proof (*Digitales Impfzertifikat*), integrating thousands of pharmacies (DAV), vaccination centers, and medical practices into the EU DCC trust gateway. More than 250 million certificates were issued.
   - **BSI Security Review**: Components underwent security review by the BSI (German Federal Office for Information Security).
 
 ## 2. Distributed Systems, Blockchain & Data Integrity Platforms
@@ -107,12 +112,13 @@ A structured record of engineering projects, architectural initiatives, and syst
 ### Ubirch Attestation Platform
 - **Role & Organization**: Lead Software Engineer · Ubirch GmbH (Berlin, Germany)
 - **Domain & Ecosystem**: Cryptographic Data Integrity, IoT & Sensor Attestation, Distributed Ledger Anchoring.
-- **Technologies**: Scala, Java, Apache Kafka, Apache Cassandra, PostgreSQL, Redis, JanusGraph, Merkle Tree Aggregations, Blockchain Anchoring (IOTA, Ethereum incl. Bloxberg & GovDigital, Polygon).
+- **Technologies**: Scala, Java, JavaScript, Apache Kafka, Apache Cassandra, PostgreSQL, Redis, JanusGraph, Merkle Tree Aggregations, Blockchain Anchoring (IOTA, Ethereum incl. Bloxberg & GovDigital, Polygon).
 - **Key Deliverables & Practical Impact**:
   - **Event-Driven Ingestion Pipeline**: Co-developed and maintained the message ingestion microservices (decoding, signature verification, device certificate validation, and high-throughput serialization) handling continuous streams of cryptographic data packets.
   - **Merkle Tree Event Log & Multi-Chain Anchoring**: Built the event log service that aggregates cryptographic hashes into linked Merkle trees and periodically anchors root hashes into public ledgers (IOTA, Ethereum, Polygon), generating tamper-proof timestamps and verifiable proofs of existence.
+  - **JavaScript Verification Library**: Built the open-source JavaScript library that verifies signed Ubirch Protocol Packets in the browser and in Node.js (see `ubirch-protocol-js`).
   - **Certificate Storage**: Designed a multi-tier storage layer using Cassandra, JanusGraph, and Redis for fast verification and cryptographic lineage tracing across thousands of connected devices.
-  - **Team Mentoring**: Mentored the developers on the team.
+  - **Team Leadership & Mentoring**: As lead, held 1:1s with the developers, kept the team aligned on priorities, and mentored them, while staying hands-on in the code.
 
 ### Ubirch Identity Service (`ubirch-id-service`)
 - **Role & Organization**: Senior, later Lead Software Engineer · Ubirch GmbH (Berlin, Germany)
@@ -159,7 +165,7 @@ A structured record of engineering projects, architectural initiatives, and syst
 - **Domain & Ecosystem**: Database Migration, Graph-to-Columnar Schema Translation, Data Modernization.
 - **Technologies**: Scala, Neo4j, Apache HttpClient, JSON4S, CSV Audit Reporting, Docker.
 - **Key Deliverables & Practical Impact**:
-  - **Neo4j to Cassandra Migration**: Built an automated data migration pipeline extracting historical cryptographic public keys from legacy Neo4j graph databases and translating them into the modern Identity Service Cassandra store.
+  - **Neo4j to Cassandra Migration**: Built an automated data migration pipeline extracting historical cryptographic public keys from legacy Neo4j graph databases and translating them into the modern Identity Service Cassandra store. All keys were migrated without data loss.
   - **Batch Migration with Retries**: Implemented batch extraction with cursor pagination, payload normalization, and REST dispatching to Identity Service endpoints with cryptographic verification and retry handling.
   - **Migration Audit Reports**: Integrated automated dual-stream reconciliation generating detailed CSV transaction logs and summary reports tracking migrated, updated, and failed key records for regulatory verification.
 
@@ -296,12 +302,24 @@ A structured record of engineering projects, architectural initiatives, and syst
 - **Domain & Ecosystem**: Personal Wealth Management, Interpretable Context Methodology, Multi-Stage Analytical Pipelines, Financial Auditing & Rebalancing.
 - **Technologies**: Python 3.9+ (standard library only), Yahoo Finance API, CoinGecko API, YAML, Vector SVG Graphics, Markdown Reporting, unittest.
 - **Key Deliverables & Practical Impact**:
-  - **Six-Stage Auditable Pipeline**: Designed and implemented a decoupled 6-stage data pipeline based on the *Interpretable Context Methodology* (arXiv:2603.16021), where intermediate YAML artifacts act as verifiable, human-in-the-loop audit and correction surfaces.
+  - **Six-Stage Auditable Pipeline**: Designed and implemented a decoupled 6-stage data pipeline based on the *Interpretable Context Methodology* (arXiv:2603.16021), where intermediate YAML artifacts act as verifiable, human-in-the-loop audit and correction surfaces. It can be deployed on any modern AI agent as long as it can reason and use tools.
   - **Multi-Asset Price Retrieval**: Built zero-dependency price retrieval modules querying live quotes and historical spot data for equities, ETFs, and cryptocurrencies with built-in rate-limit handling and YAML schema normalization.
   - **Valuation & Asset Allocation**: Developed scripts computing total holdings value, liquid cash reserves, total portfolio net worth, and granular percentage allocations across asset classes and individual instruments.
   - **Zero-Dependency SVG Visualizations & Markdown Reporting**: Implemented vector charting that generates multi-tier SVG distribution visualizations (overall asset classes vs. ETF breakdowns) and consolidated Markdown summaries.
   - **History & Trend Analysis**: Created historical analysis and backfill tooling to aggregate archived run snapshots, compute temporal deltas and asset drift, and generate trend comparisons across customizable date ranges and offsets.
   - **Automated Test Suite & Character Sanitization**: Built a unittest suite covering valuation mathematics, distribution logic, and schema integrity, accompanied by encoding sanitization tooling to enforce repository-wide character and formatting hygiene.
+
+### User Story to Development Plan Agent Workflow (`user-story-to-dev-plan`)
+- **Role & Organization**: Software Engineer · Personal Project (Berlin, Germany)
+- **Domain & Ecosystem**: Agentic Software Delivery Planning, Interpretable Context Methodology (arXiv:2603.16021), Human-in-the-Loop Review, Requirements Traceability.
+- **Technologies**: Claude Code, Markdown Stage Contracts, Python (workflow generators), INVEST, Given/When/Then Scenarios.
+- **Key Deliverables & Practical Impact**:
+  - **Five-Stage Planning Pipeline**: Designed and built an agent workspace in Claude Code that turns one user story into a reviewable development plan through five stages: story analysis, requirements, technical design, task breakdown, and the final plan. Each stage gives the agent a different role (business analyst, requirements engineer, architect, tech lead, delivery lead).
+  - **Folder Structure Instead of an Orchestration Framework**: Each stage has a written contract listing its inputs, steps, and outputs, and the agent loads only the files that contract names, keeping each stage at about 2,000 to 8,000 tokens of context. Requirements never see technology choices, and the design stage never re-reads the raw story.
+  - **Human Review Between Stages**: The agent stops after every stage and waits for review. It must get every open question answered or turned into an explicit assumption before moving on, and edits made by the reviewer take priority over its own earlier output. It also flags downstream stages as stale when an earlier output changes.
+  - **End-to-End Traceability**: Defined a shared ID scheme for acceptance criteria, requirements, design decisions, components, tasks, risks, and milestones, with checks in both directions so that every acceptance criterion reaches a task and a milestone, and every task traces back to a requirement or carries a stated reason.
+  - **Built-In Quality Checks**: Each stage ends with a checklist the agent runs before saving (no unmeasurable adjectives, estimates as ranges with confidence levels, inferences marked as such, no invented facts about the team), and the final stage re-checks the plan against the requirements to catch added or dropped scope.
+  - **Reusable Setup**: A one-time questionnaire configures team, stack, estimation unit, Definition of Done, and risk appetite, so the same workspace can be copied to another project.
 
 ## 6. Developer Tooling, CI/CD & Deployment Management
 
@@ -324,6 +342,17 @@ A structured record of engineering projects, architectural initiatives, and syst
   - **Scala Cryptographic SDK**: Developed the official JVM client library implementing the binary Ubirch Protocol Packet (UPP) specification for client-side data hashing, signing, and verification.
   - **Extensible Protocol Signers & Verifiers**: Implemented composable signing and verification components supporting pluggable keystores and multi-key verification.
   - **Dynamic Public Key Resolution**: Built public key provider abstractions with local caching and automated remote key fetching from the Ubirch Identity Service.
+
+### Ubirch Protocol Verifier for JavaScript (`ubirch-protocol-js`)
+- **Role & Organization**: Senior, later Lead Software Engineer · Ubirch GmbH (Berlin, Germany)
+- **Domain & Ecosystem**: Client-Side Cryptographic Verification, Browser & Node.js SDK, Open-Source npm Package (Apache 2.0).
+- **Technologies**: JavaScript, Node.js, ECDSA (elliptic), Ed25519/EdDSA, MessagePack, Webpack, Mocha, ESLint, GitHub Actions, npm.
+- **Key Deliverables & Practical Impact**:
+  - **UPP Verification Library**: Created and maintained the open-source library, published on npm, that checks whether a Ubirch Protocol Packet (UPP) was signed by a given public key, so web apps and Node.js services could verify data without calling a backend.
+  - **Device Identity Check**: Added a verification mode that also confirms the packet belongs to the expected device or identity.
+  - **Verification Against the Identity Service**: Built a mode that fetches a device's registered public keys from the Ubirch Identity Service and verifies the packet against them.
+  - **EdDSA Support**: Extended the library from ECDSA to Ed25519 keys, with tests and linting added in the same change.
+  - **Browser Bundle & Tests**: Set up the Webpack browser bundle, the Mocha test suite with fixtures, and the CI workflow that runs the tests on several Node.js versions.
 
 ### Ubirch Kafka Service Template (`ubirch-kafka-service-template`)
 - **Role & Organization**: Senior, later Lead Software Engineer · Ubirch GmbH (Berlin, Germany)
